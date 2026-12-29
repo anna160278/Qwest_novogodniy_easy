@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172b">
+  <title>Операция «Полярная звезда» — новогодний IT-квест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="На главную"><span class="brand-mark">❄</span> СЕВЕРНЫЙ IT-ШТАБ</a>
+    <div class="top-meta"><span class="live-dot"></span> Операция активна <span class="sound-wrap"><button id="soundToggle" class="sound-btn" aria-pressed="true" title="Включить или выключить звук">🔊 Звук</button></span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="intro">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>🎄</span> СЕКРЕТНОЕ НОВОГОДНЕЕ ДЕЛО · № 1225</div>
+        <h1>Операция<br><em>«Полярная звезда»</em></h1>
+        <p class="lead">Спаси доставку подарков. Почини магические системы. Докажи, что твоя логика сильнее цифрового хаоса.</p>
+        <div class="hero-actions"><button class="btn btn-primary" id="startBtn">Начать спасательную миссию <span>→</span></button><span class="no-timer">♾️ Без таймера — думай спокойно</span></div>
+      </div>
+      <div class="hero-art" aria-label="Новогодняя иллюстрация">
+        <img class="image" src="./santa.jpeg" alt="Дед Мороз и новогоднее приключение">
+        <!-- <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="moon">✦</div><div class="gift gift-a">🎁</div><div class="gift gift-b">🎁</div>
+        <div class="santa">🎅🏻</div><div class="sleigh">🛷</div><div class="star star-a">✦</div><div class="star star-b">✧</div> -->
+        <div class="art-caption">NORTH POLE<br><b>SERVER ROOM</b></div>
+      </div>
+    </section>
+
+    <section class="story panel" id="story">
+      <div class="story-visual"><img src="./boy1.jpg" alt="Спаси праздник"><span class="story-stamp">SOS · 24/7</span></div>
+      <div class="story-text">
+        <div class="eyebrow">ВХОДЯЩЕЕ СООБЩЕНИЕ</div>
+        <h2>Кажется, кто-то взломал Рождество…</h2>
+        <p>За несколько часов до Нового года на Северном полюсе погасла Полярная звезда — главный навигатор саней. Список подарков перемешался, сортировочные роботы забыли команды, а карта маршрутов превратилась в лабиринт.</p>
+        <p>След ведёт к <b>Глюкусу</b> — вредному цифровому эльфу, который поселился в праздничной сети и перепутал все алгоритмы. Дед Мороз просит тебя о помощи: восстанови пять систем, собери фрагменты кода и запусти финальную доставку!</p>
+        <div class="quote">«Я верю в тебя. Даже самый хитрый баг не устоит перед хорошей логикой!» <span>— Дед Мороз</span></div>
+        <button class="btn btn-primary" id="briefingBtn">Принять вызов <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="mission hidden" id="mission">
+      <div class="mission-head">
+        <div><div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h2>Пять систем. Пятнадцать испытаний.</h2><p>Выполняй задания в любом темпе. Каждое верное решение возвращает Северному полюсу ещё одну снежинку-код.</p></div>
+        <div class="progress-card"><div class="progress-top"><span>Прогресс миссии</span><b id="progressLabel">0 / 5</b></div><div class="progress-track"><div id="progressFill"></div></div><div class="progress-note">❄️ Фрагменты кода собраны: <b id="fragmentCount">0</b></div></div>
+      </div>
+      <div class="quest-grid" id="questGrid" aria-label="Пятнадцать заданий квеста"></div>
+
+      <section class="task-panel" id="taskPanel">
+        <div class="task-top"><div><span class="task-kicker" id="taskKicker">СИСТЕМА 01 · ЦЕНТР ЛОГИКИ</span><h2 id="taskTitle">Проверка пропуска</h2></div><span class="task-icon" id="taskIcon">🧠</span></div>
+        <p class="task-intro" id="taskIntro"></p>
+        <div id="taskBody"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="task-footer"><span id="taskHint">💡 Подсказка: подумай, что проверяет условие.</span><button class="btn btn-primary" id="checkBtn">Проверить ответ</button></div>
+      </section>
+    </section>
+
+    <section class="finale panel hidden" id="finale">
+      <div class="finale-sparkle">❄️ ✨ ❄️</div><div class="eyebrow">МИССИЯ ВЫПОЛНЕНА</div>
+      <h2>Ты спас(ла) Новый год!</h2>
+      <p>Полярная звезда снова сияет, сани нашли путь, а подарки уже летят к адресатам. Глюкус обезврежен силой твоей логики и Python!</p>
+      <div class="final-stats"><div><b id="finalScore">15/15</b><span>заданий выполнено</span></div><div><b>🎁</b><span>подарки доставлены</span></div><div><b>🏆</b><span>титул: Хранитель кода</span></div></div>
+      <button class="btn btn-primary" id="restartBtn">Пройти квест ещё раз ↻</button>
+    </section>
+    <footer><span>❄ NORTH POLE DIGITAL DEPARTMENT</span><span>Создано для тех, кто дружит с логикой 💙</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+</body>
+</html>
